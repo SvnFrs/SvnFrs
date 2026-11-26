@@ -303,8 +303,8 @@ function banner(theme, year) {
   }
 
   const out = [];
-  out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Tyler, full-stack and cloud engineer, @SvnFrs. A night map of Ho Chi Minh City; its contours are the last year of commits, surveyed ${surveyed}.">`);
-  out.push(`<title>Tyler — full-stack &amp; cloud engineer · @SvnFrs</title>`);
+  out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="@SvnFrs, retired and no longer maintained; current work is at @tyler-void. A night map of Ho Chi Minh City; its contours are the last year of commits, surveyed ${surveyed}.">`);
+  out.push(`<title>@SvnFrs · retired · current work at @tyler-void</title>`);
   // Grain: five frames of one 256px tile jumping around, dur-grain per loop, cut between frames.
   if (!STILL) out.push(`<style>.gm{animation:gr ${byName["dur-grain"]} steps(1,end) infinite}
 @keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-97px,-41px)}40%{transform:translate(-31px,-173px)}60%{transform:translate(-181px,-89px)}80%{transform:translate(-59px,-223px)}}
@@ -341,19 +341,19 @@ ${ASH}
   // Neatline: thick, then thin, then the top-right cut.
   out.push(`<rect x="3" y="3" width="1194" height="394" fill="none" stroke="${c("line-strong")}" stroke-width="${slab}"/><rect x="14" y="14" width="1172" height="372" fill="none" stroke="${c("line")}" stroke-width="${hair}"/>`);
   // Sheet refs.
-  out.push(T(c("ink-faint"), ui("10°46′N 106°42′E  ·  SHEET 01  ·  HO CHI MINH CITY  ·  1:25 000  ·  SURVEYED " + surveyed, { size: 13, x: 57, y: 72 })));
+  out.push(T(c("ink-faint"), ui("10°46′N 106°42′E  ·  SHEET 01  ·  HO CHI MINH CITY  ·  1:25 000  ·  SURVEY CLOSED 2026-11-27", { size: 13, x: 57, y: 72 })));
   // The name, the brush under it, the signature beside it.
-  const name = text("Tyler", { family: "display", vars: { wght: 400, opsz: 96 }, size: 184, x: 58, y: 232, tracking: -0.02 });
+  const name = text("Retired", { family: "display", vars: { wght: 400, opsz: 96 }, size: 184, x: 58, y: 232, tracking: -0.02 });
   out.push(T(c("ink"), name));
   out.push(brush(c, 56, 288, 520, 14));
   const sx = r2(name.x0 + name.width + 22), glyph = 52 / 100;
   out.push(`<g transform="translate(${sx} 120) scale(${glyph})" fill="${c("ink")}" filter="url(#sig)"><path d="${marks.signature["國"]}"/><path transform="translate(0 104)" d="${marks.signature["泰"]}"/></g>`);
   // Lead and the one annotation.
-  const lead = ui("Full-stack & cloud engineer.", { size: 20, x: 60, y: 328 });
+  const lead = ui("No longer maintained.", { size: 20, x: 60, y: 328 });
   out.push(T(c("ink-muted"), lead));
-  out.push(T(c("ink-faint"), text("(code by brain, not by hand)", { family: "uiItalic", vars: { wght: 400 }, size: 17, x: lead.x0 + lead.width + 22, y: 328 })));
-  out.push(T(c("accent"), ui("@SvnFrs", { size: 13, x: 58, y: 372 })));
-  out.push(T(c("ink-faint"), ui("tyler-void.dev", { size: 13, x: 162, y: 372 })));
+  out.push(T(c("ink-faint"), text("(the survey continues elsewhere)", { family: "uiItalic", vars: { wght: 400 }, size: 17, x: lead.x0 + lead.width + 22, y: 328 })));
+  out.push(T(c("ink-faint"), ui("@SvnFrs  →", { size: 13, x: 58, y: 372 })));
+  out.push(T(c("accent"), ui("@tyler-void", { size: 13, x: 162, y: 372 })));
   // Scale bar.
   out.push(...scaleBar(c, 420, 358));
   // Legend.
@@ -361,9 +361,9 @@ ${ASH}
   out.push(T(c("ink"), mono("LEGEND", { size: 12, x: 821, y: 284 })));
   // A legend says what each symbol means, so the contours get a row of their own.
   const rows = [
-    ["route", "Role", "FULL-STACK & CLOUD"],
-    ["block", "Stack", ".NET · GO · PYTHON · TS"],
-    ["point", "Base", "ARCH LINUX (BTW)"],
+    ["point", "Status", "RETIRED · NOV 2026"],
+    ["block", "Repositories", "PRIVATE · NO UPDATES"],
+    ["route", "Moved to", "@TYLER-VOID"],
     ["contour", "Terrain", "COMMITS, LAST 365 DAYS"],
   ];
   rows.forEach(([sym, label, value], i) => {
@@ -402,12 +402,12 @@ function endSheet(theme) {
   const c = (n) => color(n, theme);
   const slab = px("stroke-slab"), hair = px("stroke-hair");
   return [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 56" width="${W}" height="56" role="img" aria-label="End of sheet 01. 10°46′N 106°42′E.">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 56" width="${W}" height="56" role="img" aria-label="End of the road. Survey closed 2026-11-27.">`,
     // The neatline once more: thick, then thin 6px under it.
     `<rect width="${W}" height="${slab}" fill="${c("line-strong")}"/>`,
     `<rect y="${slab + 6}" width="${W}" height="${hair}" fill="${c("line")}"/>`,
-    T(c("ink-muted"), mono("END OF SHEET 01", { size: 12, y: 40 })),
-    T(c("ink-faint"), ui("10°46′N 106°42′E", { size: 12, x: W, y: 40, anchor: "end" })),
+    T(c("ink-muted"), mono("END OF THE ROAD", { size: 12, y: 40 })),
+    T(c("ink-faint"), ui("SURVEY CLOSED 2026-11-27", { size: 12, x: W, y: 40, anchor: "end" })),
     `</svg>`,
   ].join("\n");
 }

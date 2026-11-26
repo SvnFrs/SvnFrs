@@ -1,7 +1,6 @@
 name: Survey the banner
 on:
-  schedule:
-    - cron: "0 0 * * *"   # 07:00 Ho Chi Minh City
+  # Retired 2026-11-27: no daily re-survey, render only on push or by hand.
   workflow_dispatch:
   push:
     branches: [main]
